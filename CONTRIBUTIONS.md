@@ -11,7 +11,7 @@
 **Members:** Brandon Zabawa (<NID>) · Leo (<NID>)
 **Repo:** <https://github.com/BrandonZabawa/project-1-V-and-V>
 **Track:** Project 1 — synchronous FWFT FIFO (`code/dut/fifo.sv`); the capstone tracks do not apply yet
-**Last updated:** 2026-11-13 · **through milestone:** M-final
+**Last updated:** 2026-11-29 · **through milestone:** M-final
 
 ---
 
@@ -35,7 +35,7 @@ Project 1 has a single deadline, so M1 holds the whole record and M2–M4 are ma
 
 | Member | What they owned | Evidence (commits / files / PRs) | Approx. share |
 |--------|-----------------|----------------------------------|--------------:|
-| Brandon Zabawa | Driver, monitor, reference-queue scoreboard (ported from his HW4 suite), the pre-edge sample point, pyvsc transaction and constraints (ported from his HW5 suite), sequence profiles v1–v4, coverage model, mutation runs, survivor analysis; graduate extension **Q1 (does closing coverage track finding bugs?)** and the shared measurement engine | `tb/`, `crv/`, `coverage_model/`, `FINDINGS.md`, `closure.md`, `extension/q1_coverage_vs_bugs.py`, `extension/detection_runner.py`, report §9; commit `016f1c4` (first import of the whole repo; split later commits by layer) | <%> |
+| Brandon Zabawa | Driver, monitor, reference-queue scoreboard (ported from his HW4 suite), the pre-edge sample point, pyvsc transaction and constraints (ported from his HW5 suite), sequence profiles v1–v4, coverage model, mutation runs, survivor analysis; graduate extension **Q1 (does closing coverage track finding bugs?)** and the shared measurement engine | `tb/`, `crv/`, `coverage_model/`, `FINDINGS.md`, `closure.md`, `extension/q1_coverage_vs_bugs.py`, `extension/detection_runner.py`, report §9; commit `0a3edd4` (import of the whole suite into this repo); final eustis rerun of the full suite recorded in `RESULTS.md` (commit `708f133`) | <%> |
 | Leo | Graduate extension **Q2 (how much does the seed matter?)**: the 20-seed, two-budget measurement, the mean and 95% interval, the lucky-seed check, the directed-versus-CRV split, and its report section; <add his other work, e.g. vplan review, demo recording, report editing> | `extension/q2_seed_spread.py`, `extension/study_statistics.py`, `extension/results/q2_*`, report §10; <his commits> | <%> |
 
 **Shared or paired work:** Q1 and Q2 run on one shared measurement (`extension/detection_runner.py`, v4 seeds 1–5 feed both questions). Brandon reviews Q2's statistics; Leo reviews Q1's figure and claim. <add the rotating layer review: who reviewed whose layer, and when>
@@ -102,6 +102,7 @@ artifact where one exists.
 | Member | Contribution | Where it shows |
 |--------|--------------|----------------|
 | Brandon Zabawa | spec archaeology / vplan authorship (requirement ids R1–R9, ambiguity table) | `vplan.md` |
+| Brandon Zabawa | final verification run on eustis (29 Nov 2026): full suite 3/3 pass, 100% coverage, seed-1 digest `9f792b79f86b6cf1` matches the saved evidence | `RESULTS.md` Part B; `REPORT.pdf` summary table |
 | Leo | Q2 interpretation and the "lucky seed" check in the report; <review / demo prep / report editing> | report §10, `DEMO.md` 5:30 |
 
 ## AI assistance
@@ -119,6 +120,7 @@ person, always.
 | readability rewrite of `tb/`, `crv/`, `coverage_model/`, `test_fifo_p1.py` | renaming and restructuring with no behavior change | Brandon Zabawa | identical stimulus digests and coverage on all 30 regression runs (`ai_log.md` entry 6) |
 | `extension/q1_coverage_vs_bugs.py` | drafting the Q1 analysis | Brandon Zabawa | `extension/results/crosscheck.json` (method agrees with the course harness) |
 | `extension/q2_seed_spread.py`, `extension/study_statistics.py` | drafting the Q2 analysis and the interval math | Leo | `extension/results/q2_table.md` against the per-seed data in `extension/data/v4/` |
+| `RESULTS.md`, repo import, Q1/Q2 reruns | rerunning the analysis scripts, a separate recomputation of the Q2 statistics, and drafting the results log | Brandon Zabawa | `RESULTS.md` Part A (byte-identical outputs) and Part B (eustis run) |
 
 ---
 
