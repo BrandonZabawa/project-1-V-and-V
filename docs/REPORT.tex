@@ -20,7 +20,7 @@
 
 \begin{center}
 {\Large\bfseries Project 1: Constrained-Random Verification of a Synchronous FIFO}\\[3pt]
-EEE 4701 / EEE 5703 \;$\cdot$\; Team: Brandon Zabawa and Leo \;$\cdot$\; packet rev 8b9d934 \;$\cdot$\; November 2026
+EEE 4701 / EEE 5703 \;$\cdot$\; Team: Brandon Zabawa and Leo \;$\cdot$\; November 2026
 \end{center}
 
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{AI disclosure.} AI was used to help finish this task.}}
@@ -129,7 +129,7 @@ The spec defines reset but not a write or read asserted on the same edge. T2 dri
 from \emph{any} state; the chain yields $q_{\CornerShpL}=\CornerShpQ$ (worst start \CornerShpWorst), so $P>0.99$ within $N=\CornerShpNany$ draws from any state.
 
 \section{Q1: Does closing coverage track finding bugs? \normalfont\small(Brandon Zabawa)}\label{sec:q1}
-\textbf{Claim (could be wrong).} On this FIFO, cross-coverage closure tracks found/total only up to a small budget. Past it, finds stand still while the cross keeps closing, so a closed cross certifies stimulus breadth, not detection. The claim is refuted if found/total keeps rising with the cross right up to closure.
+\textbf{Claim.} On this FIFO, cross-coverage closure tracks found/total only up to a small budget. Past it, finds stand still while the cross keeps closing, so a closed cross certifies stimulus breadth, not detection. The claim is refuted if found/total keeps rising with the cross right up to closure.
 
 \textbf{Setup.} Profiles v1 (uniform) and v4 (sign-off), seeds 1--5, 7 doubling budgets from 50 to 3,200 CRV cycles, released pool (8) plus our own pool (24). \code{extension/detection\_runner.py} runs the CRV test once per (profile, seed, mutant) in study mode (no drain, no gates) and records the cycle of the first failing check; a run with budget $B$ is an exact prefix of the 3,200-cycle run, so a mutant is found at $B$ iff it first fails at a cycle $\le B$. The course harness agrees with this shortcut on \CrossAagree/\CrossAtotal{} verdicts (Section~\ref{sec:revision}). \code{extension/q1\_coverage\_vs\_bugs.py} makes Fig.~\ref{fig:q1} and every number below.
 
@@ -146,7 +146,7 @@ from \emph{any} state; the chain yields $q_{\CornerShpL}=\CornerShpQ$ (worst sta
 \textbf{What it means for sign-off.} A reviewer should now believe that an \emph{open} cross was informative: the missed bug sat behind it. A reviewer should still not believe that \emph{closing} the cross added detection; past a few hundred cycles it bought breadth only. Report coverage and found/total side by side. \textbf{Limits:} one small design (every boundary is reached within a few hundred cycles), one pool written by the suite's authors, doubling budgets locate the knee only to within a factor of two.
 
 \section{Q2: How much does the seed matter? \normalfont\small(Leo)}\label{sec:q2}
-\textbf{Claim (could be wrong).} The seed matters only at short budgets. At \QtwoBudgetShort{} CRV cycles found/total spreads across seeds; at the \QtwoBudgetLong-cycle sign-off budget every seed scores the same, so our reported seed-1 score is not a lucky seed. Refuted if the long-budget distribution still has spread, or if seed~1 sits above the 95\% interval.
+\textbf{Claim.} The seed matters only at short budgets. At \QtwoBudgetShort{} CRV cycles found/total spreads across seeds; at the \QtwoBudgetLong-cycle sign-off budget every seed scores the same, so our reported seed-1 score is not a lucky seed. Refuted if the long-budget distribution still has spread, or if seed~1 sits above the 95\% interval.
 
 \textbf{Setup.} Profile v4, seeds 1--\QtwoSeeds, budgets \QtwoBudgetShort{} and \QtwoBudgetLong{} cycles, both pools (32 mutants), from the same runner as Q1 (seeds 1--5 are shared). Two views: \emph{CRV only} (the part the seed controls) and \emph{whole suite} (T1+T2, which use no randomness and are run once per mutant, plus the CRV test), which is what the harness grades. The interval is a 95\% $t$-interval for the mean, $\bar x \pm t_{0.975,\,n-1}\, s/\sqrt{n}$. \code{extension/q2\_seed\_spread.py} makes Fig.~\ref{fig:q2} and Table~\ref{tab:q2}.
 
