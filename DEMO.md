@@ -1,8 +1,6 @@
 # Demo — Project 1
 
-> **AI disclosure:** AI was used to help finish this task.
-
-**Demo link:** <paste the recording URL here (unlisted YouTube, Panopto, or a OneDrive link) before submitting>
+**Demo link:** (https://youtu.be/miy7baeGIgQ)
 
 **Length:** about 6 minutes (Brandon presents Q1, Leo presents Q2). Record the terminal (eustis over SSH is fine) and narrate. Every command below is copy-pasteable from `code/tb/fifo_p1/` with the course environment active.
 
