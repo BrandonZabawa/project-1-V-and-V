@@ -2,7 +2,7 @@
 
 > **AI disclosure:** AI was used to help finish this task.
 
-**Members:** Brandon Zabawa (<NID>) · Leo (<NID>)
+**Members:** Brandon Zabawa (br223097) · Leo (e386446)
 **Repo:** <https://github.com/BrandonZabawa/project-1-V-and-V>
 **Track:** Project 1 — synchronous FWFT FIFO (`code/dut/fifo.sv`)
 **Last updated:** 2026-11-29 · **Milestone:** M-final
