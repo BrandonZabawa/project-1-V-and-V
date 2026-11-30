@@ -56,38 +56,31 @@ At 2,500 cycles every seed scores 29/32.
 
 These were rerun and match the submission exactly (`extension/results/q1_table.md`). Every findable bug is caught by cycle 400 on every seed. Cross coverage keeps closing until 1,600 to 3,200 cycles.
 
-### Placeholders still to fill before resubmitting
+### Left to fill in before submitting
 
-- `CONTRIBUTIONS.md`: `<team name>`, both `<NID>`s, the `<%>` shares, Leo's `<his commits>` and `<add his other work…>`, and the whole-project summary lines.
+- `CONTRIBUTIONS.md`: team name, both NIDs, and Leo's work.
 - `DEMO.md`: the demo recording link.
-- `CONTRIBUTIONS.md` says Leo owns Q2 and his Q2 files should be committed under his name. Update that row so it reflects who actually finished Q2, and keep it consistent with `git log` and the peer evals.
 
 ---
 
-## Part B: run on eustis (2026-11-29)
+## Part B: runs on eustis (2026-11-29 and 2026-11-30)
 
-Date: 2026-11-29 · Tester: Brandon Zabawa · Machine: eustis · Tools: Icarus Verilog 12.0 (stable), cocotb 1.9.2, Python 3.12 (`/opt/course/cocotb-env`)
+Tester: Brandon Zabawa · Machine: eustis · Tools: Icarus Verilog 12.0 (stable), Verilator, cocotb 1.9.2, Python 3.12 (`/opt/course/cocotb-env`)
 
-Repo location: `craft-vv-student/code/tb/fifo_p1` (cloned from `main`, then moved into the packet's `tb/` folder so `../../dut/fifo.sv` and `../../lib` resolve).
-
-```bash
-source /opt/course/cocotb-env/bin/activate
-cd craft-vv-student/code/tb/fifo_p1
-make SIM=icarus
-```
+Repo location: `craft-vv-student/code/tb/fifo_p1` (cloned from `main`, then moved into the packet's `tb/` folder so `../../dut/fifo.sv` and `../../lib` resolve). Check 1 ran on 2026-11-29. Checks 2–8 ran on 2026-11-30 as one batch, with each command's full output saved to `~/p1_logs/`.
 
 | # | Check | Command | Expected | What I saw |
 |---|---|---|---|---|
-| 1 | Full suite, Icarus | `make SIM=icarus` | `TESTS=3 PASS=3`, `COVER TOTAL 100.00%`, digest `9f792b79f86b6cf1` | **Pass.** `TESTS=3 PASS=3 FAIL=0 SKIP=0`; `COVER TOTAL 100.00% holes={}`; `SEED 1 PROFILE v4 CYCLES 2500 checked=2505 pre_edge=2504 digest=9f792b79f86b6cf1` (matches the expected digest exactly) |
-| 2 | Full suite, Verilator | `make SIM=verilator` | 3/3 pass, same digest | not run |
-| 3 | Seed replay | `SEED=7 make SIM=icarus` (run it twice) | digest `c40273008eb7c833` both times | not run |
-| 4 | Released mutant pool | `just mutate fifo_p1` | 8/8 found | not run |
-| 5 | Stress pool | `python -m craft_mutate.mutate --tb . --dut ../../dut/fifo.sv --pool mutation/mutants_stress.yaml --sim icarus` | 21/24 found | not run |
-| 6 | Q2 rerun | `python3 extension/q2_seed_spread.py` | the table above | not run on eustis (rerun in Part A: identical output) |
-| 7 | Q1 rerun | `python3 extension/q1_coverage_vs_bugs.py` | matches `q1_table.md` | not run on eustis (rerun in Part A: identical output) |
-| 8 | Submission zip | `scripts/make_submission_zip.sh` | writes `../fifo_p1_submission.zip` | not run |
+| 1 | Full suite, Icarus | `make SIM=icarus` | `TESTS=3 PASS=3`, `COVER TOTAL 100.00%`, digest `9f792b79f86b6cf1` | **Pass.** `TESTS=3 PASS=3 FAIL=0 SKIP=0`; `COVER TOTAL 100.00% holes={}`; digest `9f792b79f86b6cf1` |
+| 2 | Full suite, Verilator | `make SIM=verilator` | 3/3 pass, same digest | **Pass.** `TESTS=3 PASS=3 FAIL=0 SKIP=0`; `COVER TOTAL 100.00% holes={}`; digest `9f792b79f86b6cf1`, identical to Icarus |
+| 3 | Seed replay | `SEED=7 make SIM=icarus` (run twice) | digest `c40273008eb7c833` both times | **Pass.** Both runs: digest `c40273008eb7c833`, `checked=2507`, `COVER TOTAL 100.00%`, 3/3 pass |
+| 4 | Released mutant pool | `python -m craft_mutate.mutate --tb tb/fifo_p1 --pool tb/fifo_p1/mutants_released.yaml --sim icarus` (from `code/`) | 8/8 found | **Pass.** Clean RTL passes 3 tests; `found/total = 8/8 = 100.0%` (threshold 90%) |
+| 5 | Stress pool | same, `--pool tb/fifo_p1/mutation/mutants_stress.yaml` | 21/24 found | **As expected.** `found/total = 21/24 = 87.5%`; survivors `empty_bypass_leaks_input`, `empty_reads_zero`, `full_from_pointers`, the same 3 that `FINDINGS.md` explains |
+| 6 | Q2 rerun | `python3 extension/q2_seed_spread.py` | the Q2 table above | **Not run on eustis:** `ModuleNotFoundError: No module named 'matplotlib'` (the course environment doesn't include it). It reran in Part A with byte-identical output |
+| 7 | Q1 rerun | `python3 extension/q1_coverage_vs_bugs.py` | matches `q1_table.md` | **Not run on eustis:** same missing matplotlib. It reran in Part A with byte-identical output |
+| 8 | Submission zip | `scripts/make_submission_zip.sh` | writes `../fifo_p1_submission.zip` | **Pass.** 102 files, 698 KiB. It listed the placeholders still to fill (see above) |
 
-### Check 1 in detail (`make SIM=icarus`)
+### Check 1 in detail (`make SIM=icarus`, 2026-11-29)
 
 | Test | Status | Sim time (ns) | Real time (s) |
 |---|---|---:|---:|
@@ -118,8 +111,31 @@ Functional coverage, every group closed:
 | `fifo.illegal.I1`–`I4` (illegal-bin checks) | 4/4 | 100.00 |
 | **Total** | | **100.00, no holes** |
 
+### Runs 2–3 in detail
+
+| Run | Simulator | Seed | Digest | Coverage | Tests | Real time (s) |
+|---|---|---:|---|---:|---|---:|
+| Verilator | Verilator | 1 | `9f792b79f86b6cf1` | 100.00% | 3/3 | 90.68 |
+| Seed replay A | Icarus | 7 | `c40273008eb7c833` | 100.00% | 3/3 | 89.16 |
+| Seed replay B | Icarus | 7 | `c40273008eb7c833` | 100.00% | 3/3 | 88.93 |
+
+### Mutation runs in detail
+
+**Released pool, 8/8 found:** `full_offbyone`, `empty_offbyone`, `ignore_full`, `ignore_empty`, `count_wr_dec`, `rd_data_wrptr`, `mem_corrupt`, `wrptr_wrap_early`.
+
+**Stress pool, 21/24 found.** The 3 survivors match `FINDINGS.md`:
+
+| Survivor | What it changes | Why the suite can't catch it |
+|---|---|---|
+| `empty_bypass_leaks_input` | while empty, `rd_data` shows `wr_data` | `rd_data` while empty is undefined by the spec, so no spec-based check may flag it |
+| `empty_reads_zero` | while empty, `rd_data` is forced to zero | same: undefined behavior while empty |
+| `full_from_pointers` | `full` derived from pointer equality plus a nonzero count | logically identical to the original, so no test can tell them apart |
+
+The 87.5% on the stress pool is below the harness's 90% line only because 3 of these 24 mutants can't be caught by any spec-based check. Of the mutants that can be caught, the suite finds 21 out of 21.
+
 Notes:
 
-- The seed-1 digest on eustis (`9f792b79f86b6cf1`) is identical to the one saved in `results/clean_icarus.log`, so the stimulus replays exactly.
-- The run printed `DeprecationWarning: __int__ returned non-int (type ValueInt)` lines from inside the pyvsc library (`vsc/model/...`) under Python 3.12. They come from the course's installed pyvsc, not from this testbench, and do not affect the results.
-- The suite took about 88 s of real time on eustis. The README estimates about 25 s, so a busy shared server explains the gap. Nothing failed or timed out.
+- On eustis, the seed-1 digest is the same under Icarus and Verilator, and the seed-7 digest is the same on both runs, so stimulus replays exactly across simulators and runs.
+- The `DeprecationWarning: __int__ returned non-int (type ValueInt)` lines come from the course's installed pyvsc library under Python 3.12, not from this testbench. They don't affect the results.
+- Each full-suite run took about 88–91 s of real time on eustis. The README estimates about 25 s, so the gap is likely the shared server's load. Nothing failed or timed out.
+- To rerun Q1/Q2 on eustis, install matplotlib in your own user space first: `pip install --user matplotlib`.
