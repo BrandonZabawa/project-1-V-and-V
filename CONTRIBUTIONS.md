@@ -1,4 +1,4 @@
-# Contributions — <team name> · Project 1 (synchronous FIFO, constrained-random)
+# Contributions — Team Brandon and Leo · Project 1 (synchronous FIFO, constrained-random)
 
 > **AI disclosure:** AI was used to help finish this task.
 
@@ -16,7 +16,7 @@ We split the work by layer. I took the testbench, the stimulus, the coverage mod
 | Member | What they owned | Evidence (commits / files / PRs) | Approx. share |
 |--------|-----------------|----------------------------------|--------------:|
 | Brandon Zabawa | Driver, monitor and reference-queue scoreboard (ported from my HW4 suite), the pre-edge sample point, the pyvsc transaction and constraints (ported from my HW5 suite), sequence profiles v1–v4, the coverage model, mutation runs and survivor analysis. Graduate extension Q1 (does closing coverage track finding bugs?) and the shared measurement engine. Finished and checked Q2, and ran the final verification on eustis. | `tb/`, `crv/`, `coverage_model/`, `FINDINGS.md`, `closure.md`, `extension/q1_coverage_vs_bugs.py`, `extension/detection_runner.py`, report §9; commits `0a3edd4` (suite imported into this repo), `708f133` (eustis results) | 50% |
-| Leo | Graduate extension Q2 (how much does the seed matter?): the 20-seed, two-budget study, the mean and 95% interval, the lucky-seed check, and the directed-versus-CRV split. <add what Leo did on Q2 and anything else he worked on> | `extension/q2_seed_spread.py`, `extension/study_statistics.py`, `extension/results/q2_*`, report §10 | 50% |
+| Leo | Graduate extension Q2 (how much does the seed matter?): the 20-seed, two-budget study, the mean and 95% interval, the lucky-seed check, and the directed-versus-CRV split. | `extension/q2_seed_spread.py`, `extension/study_statistics.py`, `extension/results/q2_*`, report §10 | 50% |
 
 **Shared work:** Q1 and Q2 run off the same measurement (`extension/detection_runner.py`, where v4 seeds 1–5 feed both questions), so we planned the study together and agreed on the budgets and seed counts before running it.
 
@@ -37,7 +37,7 @@ We split the work by layer. I took the testbench, the stimulus, the coverage mod
 | Member | Principal contributions | Overall share |
 |--------|-------------------------|--------------:|
 | Brandon Zabawa | Testbench, constrained-random stimulus, coverage model, mutation analysis, Q1, finishing Q2, and final verification | 50% |
-| Leo | Q2 seed study (scope and design) <add anything else> | 50% |
+| Leo | Q2 seed study (scope and design) | 50% |
 
 **Three things we would each defend in an interview:**
 
