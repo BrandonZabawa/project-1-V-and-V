@@ -37,7 +37,7 @@ We split the work by layer. I took the testbench, the stimulus, the coverage mod
 | Member | Principal contributions | Overall share |
 |--------|-------------------------|--------------:|
 | Brandon Zabawa | Testbench, constrained-random stimulus, coverage model, mutation analysis, Q1, finishing Q2, and final verification | 50% |
-| Leo | Q2 seed study (scope and design) | 50% |
+| Leo | Graduate extension Q2 (how much does the seed matter?): scope and design of the 20-seed, two-budget study, the mean and 95% interval, the lucky-seed check, the directed-versus-CRV split, and the Q2 interpretation in report §10 | 50% |
 
 **Three things we would each defend in an interview:**
 
