@@ -96,22 +96,6 @@ All commands from `code/tb/fifo_p1/` with the course environment active. Icarus 
 
 Verilator: `make SIM=verilator` adds `-Wno-fatal`, because the provided `fifo.sv` trips a `WIDTHEXPAND` lint warning that is fatal by default (the RTL, not the testbench). Rerun on 2026-11-14 under Verilator 5.020: 3/3 pass with the same seed 1 digest as Icarus (`results/verilator/clean.log`).
 
-## Uploading to the autograder
-
-Upload the submission zip, not the working folder. A folder upload sends every file under `.git/` (about 200 objects) and every raw per-seed log, and the upload server answered each of them with `502 Bad Gateway`. `.gitignore` keeps regenerable output out of the repo; the zip also leaves out `.git/`. Build the zip after pasting the demo link:
-
-```bash
-scripts/make_submission_zip.sh                   # writes ../fifo_p1_submission.zip, lists any placeholders left
-STRICT=1 scripts/make_submission_zip.sh          # same, but refuses while a placeholder remains
-```
-
-If an older clone of this repo committed raw logs before `.gitignore` existed, stop tracking them (`--ignore-unmatch` skips any path that is not there, so the command is safe on a fresh clone):
-
-```bash
-git rm -r --cached --ignore-unmatch results/convergence/v1 results/convergence/v2 results/convergence/v3 results/convergence/v4 results/signoff/v4 docs/REPORT.pdf
-git commit -m "Stop tracking regenerable logs (see .gitignore)"
-```
-
 ## Layering in one picture
 
 ```text
