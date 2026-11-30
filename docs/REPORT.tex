@@ -20,7 +20,7 @@
 
 \begin{center}
 {\Large\bfseries Project 1: Constrained-Random Verification of a Synchronous FIFO}\\[3pt]
-EEE 4701 / EEE 5703 \;$\cdot$\; Team: Brandon Zabawa and Leo \;$\cdot$\; packet rev 8b9d934 \;$\cdot$\; November 2026
+EEE 4701 / EEE 5703 \;$\cdot$\; Team: Brandon Zabawa and Leo \;$\cdot$\; November 2026
 \end{center}
 
 \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{AI disclosure.} AI was used to help finish this task.}}
@@ -35,6 +35,7 @@ Released pool (\code{craft\_mutate}) & \textbf{8/8} \\
 Our own 24-mutant pool & \textbf{21/24} (2 survivors are outside the spec's defined behavior, 1 is equivalent) \\
 Functional coverage & \textbf{100\%} (213/213 bins) on the sign-off seed at cycle 975; 100\% merged over seeds 1--10; 9/10 seeds alone \\
 Reproducibility & identical stimulus digests and coverage on all 30 regression runs before and after this revision's rewrite \\
+Final rerun on eustis & 29 Nov 2026, full suite under Icarus 12.0 and cocotb 1.9.2: \textbf{3/3 pass}, coverage 100\% with no holes, seed-1 digest \code{9f792b79f86b6cf1} identical to the saved evidence \\
 Q1: coverage vs.\ bugs & coverage and finds correlate (Spearman $\rho=\QoneSpearman$) only through short budgets: every findable bug falls by cycle \QoneVfourLastFindMax{}, while the cross keeps closing for thousands of cycles \\
 Q2: seed spread & at \QtwoBudgetShort{} cycles the CRV test finds \QtwoShortCrvMin--\QtwoShortCrvMax{} of 32 across \QtwoSeeds{} seeds (mean \QtwoShortCrvMean, 95\% CI [\QtwoShortCrvLow, \QtwoShortCrvHigh]); at \QtwoBudgetLong{} every seed finds \QtwoLongCrvMax; the whole suite finds \QtwoShortSuiteMax{} on every seed \\
 \bottomrule
@@ -128,7 +129,7 @@ The spec defines reset but not a write or read asserted on the same edge. T2 dri
 from \emph{any} state; the chain yields $q_{\CornerShpL}=\CornerShpQ$ (worst start \CornerShpWorst), so $P>0.99$ within $N=\CornerShpNany$ draws from any state.
 
 \section{Q1: Does closing coverage track finding bugs? \normalfont\small(Brandon Zabawa)}\label{sec:q1}
-\textbf{Claim (could be wrong).} On this FIFO, cross-coverage closure tracks found/total only up to a small budget. Past it, finds stand still while the cross keeps closing, so a closed cross certifies stimulus breadth, not detection. The claim is refuted if found/total keeps rising with the cross right up to closure.
+\textbf{Claim.} On this FIFO, cross-coverage closure tracks found/total only up to a small budget. Past it, finds stand still while the cross keeps closing, so a closed cross certifies stimulus breadth, not detection. The claim is refuted if found/total keeps rising with the cross right up to closure.
 
 \textbf{Setup.} Profiles v1 (uniform) and v4 (sign-off), seeds 1--5, 7 doubling budgets from 50 to 3,200 CRV cycles, released pool (8) plus our own pool (24). \code{extension/detection\_runner.py} runs the CRV test once per (profile, seed, mutant) in study mode (no drain, no gates) and records the cycle of the first failing check; a run with budget $B$ is an exact prefix of the 3,200-cycle run, so a mutant is found at $B$ iff it first fails at a cycle $\le B$. The course harness agrees with this shortcut on \CrossAagree/\CrossAtotal{} verdicts (Section~\ref{sec:revision}). \code{extension/q1\_coverage\_vs\_bugs.py} makes Fig.~\ref{fig:q1} and every number below.
 
@@ -145,7 +146,7 @@ from \emph{any} state; the chain yields $q_{\CornerShpL}=\CornerShpQ$ (worst sta
 \textbf{What it means for sign-off.} A reviewer should now believe that an \emph{open} cross was informative: the missed bug sat behind it. A reviewer should still not believe that \emph{closing} the cross added detection; past a few hundred cycles it bought breadth only. Report coverage and found/total side by side. \textbf{Limits:} one small design (every boundary is reached within a few hundred cycles), one pool written by the suite's authors, doubling budgets locate the knee only to within a factor of two.
 
 \section{Q2: How much does the seed matter? \normalfont\small(Leo)}\label{sec:q2}
-\textbf{Claim (could be wrong).} The seed matters only at short budgets. At \QtwoBudgetShort{} CRV cycles found/total spreads across seeds; at the \QtwoBudgetLong-cycle sign-off budget every seed scores the same, so our reported seed-1 score is not a lucky seed. Refuted if the long-budget distribution still has spread, or if seed~1 sits above the 95\% interval.
+\textbf{Claim.} The seed matters only at short budgets. At \QtwoBudgetShort{} CRV cycles found/total spreads across seeds; at the \QtwoBudgetLong-cycle sign-off budget every seed scores the same, so our reported seed-1 score is not a lucky seed. Refuted if the long-budget distribution still has spread, or if seed~1 sits above the 95\% interval.
 
 \textbf{Setup.} Profile v4, seeds 1--\QtwoSeeds, budgets \QtwoBudgetShort{} and \QtwoBudgetLong{} cycles, both pools (32 mutants), from the same runner as Q1 (seeds 1--5 are shared). Two views: \emph{CRV only} (the part the seed controls) and \emph{whole suite} (T1+T2, which use no randomness and are run once per mutant, plus the CRV test), which is what the harness grades. The interval is a 95\% $t$-interval for the mean, $\bar x \pm t_{0.975,\,n-1}\, s/\sqrt{n}$. \code{extension/q2\_seed\_spread.py} makes Fig.~\ref{fig:q2} and Table~\ref{tab:q2}.
 
@@ -189,6 +190,6 @@ budget & view (of 32) & mean & 95\% interval & min--max & seed 1\\
 We had the assistant draft the constraint block and the coverage model, and wrote a prediction before each run (\code{ai\_log.md}). (1)~Branch-local \code{vsc.dist} under \code{if\_then}: predicted unguarded; measured P(\code{wr\_en})$=$0.64/0.66/0.63 in three regions written as 0.90/0.80/0.20. \emph{Confirmed}; fixed with hard implications on one uniform draw. (2)~\code{rangelist} roll: predicted uniform; measured end deciles at 18\%/16\%. \emph{Refuted}; fixed with an unguarded equal-weight \code{dist}. (3)~A guarded reset field: predicted too frequent; measured 16\% where 1.6\% was intended. \emph{Confirmed}; moved to the sequence layer. (4)~Coverage-model draft: we predicted it would ignore the drop and ignore corners (refuted) and that it would mis-build the march (confirmed: one name defined twice). (5)~The ported scoreboard: we predicted CRV alone would beat the directed suite on our pool. It tied at 20/24, which led to the second sample point. (6)~This revision's rewrite: we predicted renaming pyvsc constraint blocks could reorder the solver and change the stimulus. \emph{Refuted}: 30/30 digests identical. We also did not predict that the rewrite's narrower exception handler would turn one found mutant into a false survivor; the per-mutant comparison against the old data caught it.
 
 \section{Reproducibility and limits}
-Every run logs its seed and a SHA-1 digest of the stimulus; \code{SEED=$n$ make SIM=icarus} replays it. \code{crv/regress.py} regenerates every coverage table, the scripts in \code{extension/} every graduate number, and \code{README.md} lists each command. \textbf{Not verified:} \code{rd\_data} while empty; parameter sets other than 8/8 beyond a smoke run; behavior between our two sample points; misreadings the reference model shares with the RTL; Verilator was not rerun in this revision (the earlier run was green under Verilator 5.020).
+Every run logs its seed and a SHA-1 digest of the stimulus; \code{SEED=$n$ make SIM=icarus} replays it. \code{crv/regress.py} regenerates every coverage table, the scripts in \code{extension/} every graduate number, and \code{README.md} lists each command. A final rerun of the full suite on eustis (29 Nov 2026, Icarus 12.0) passed 3/3 at 100\% coverage with the same seed-1 digest, so the submitted numbers reproduce on the course server (\code{RESULTS.md}). \textbf{Not verified:} \code{rd\_data} while empty; parameter sets other than 8/8 beyond a smoke run; behavior between our two sample points; misreadings the reference model shares with the RTL; Verilator was not rerun in this revision (the earlier run was green under Verilator 5.020).
 
 \end{document}
