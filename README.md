@@ -6,7 +6,7 @@ EEE 4701 / EEE 5703 · packet `craft-vv-student` 20260831 · rev 8b9d934 · DUT 
 
 ## Results at a glance
 
-Rerun from this exact tree on 2026-11-14 with the eustis tool versions (Icarus 12.0, Verilator 5.020, cocotb 1.9.2). Every number matches the saved evidence file.
+Rerun from this exact tree on 2026-11-14 with the eustis tool versions (Icarus 12.0, Verilator 5.020, cocotb 1.9.2). Rerun again on eustis on 2026-11-29 and 2026-11-30: full suite under Icarus and Verilator, seed-7 replay, and both mutant pools. Every number matches the saved evidence files (details in `RESULTS.md`).
 
 | Check | Result | Evidence |
 |---|---|---|
